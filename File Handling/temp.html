@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    <style>
+        /* --- CSS STYLES --- */
+        
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 15px 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            margin-right: 20px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        .login-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .login-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Main Homepage Layout */
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 70px); /* Full height minus nav bar */
+        }
+
+        /* Drag and Drop Area */
+        .drag-drop-container {
+            width: 400px;
+            padding: 40px;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            background-color: #ffffff;
+            text-align: center;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .drag-drop-container.dragover {
+            background-color: #e9f5ff;
+            border-color: #007bff;
+        }
+
+        .drag-drop-container p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .upload-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .upload-btn:hover {
+            background-color: #218838;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#analytics">Analytics</a>
+            <a href="#product">Our Product</a>
+            <a href="#contact">Contact Us</a>
+        </div>
+        <button class="login-btn">Login</button>
+    </nav>
+
+    <!-- MAIN HOMEPAGE -->
+    <main>
+        <div class="drag-drop-container" id="drop-zone">
+            <p>Drag and drop files here to upload</p>
+            
+            <!-- Hidden file input triggered by the button -->
+            <input type="file" id="file-input" style="display: none;">
+            
+            <button class="upload-btn" id="upload-button">Upload Image</button>
+        </div>
+    </main>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const uploadButton = document.getElementById('upload-button');
+
+        // 1. Trigger hidden file input when "Upload Image" is clicked
+        uploadButton.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // 2. Handle file selection via the button
+        fileInput.addEventListener('change', (event) => {
+            const files = event.target.files;
+            handleFiles(files);
+        });
+
+        // 3. Drag and Drop Events
+        dropZone.addEventListener('dragover', (event) => {
+            event.preventDefault(); // Prevent default behavior to allow drop
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (event) => {
+            event.preventDefault();
+            dropZone.classList.remove('dragover');
+            
+            const files = event.dataTransfer.files;
+            handleFiles(files);
+        });
+
+        // 4. Function to process the uploaded files
+        function handleFiles(files) {
+            if (files.length > 0) {
+                // You can add your logic here to display the image or send it to a server
+                alert(`Successfully grabbed: ${files[0].name}`);
+            }
+        }
+    </script>
+
+</body>
+</html>
